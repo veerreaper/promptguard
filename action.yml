@@ -1,0 +1,32 @@
+name: PromptGuard
+description: Run YAML prompt regression tests and publish an HTML report.
+author: veerreaper
+inputs:
+  suite:
+    description: Path to the PromptGuard YAML suite.
+    required: true
+  baseline:
+    description: Optional baseline JSON file.
+    required: false
+  html_report:
+    description: Path for the self-contained HTML report.
+    required: false
+    default: .promptguard/report.html
+  json_report:
+    description: Path for the JSON report.
+    required: false
+    default: .promptguard/report.json
+  no_cache:
+    description: Disable local response caching.
+    required: false
+    default: "false"
+  post_comment:
+    description: Update a PromptGuard comment on a pull request.
+    required: false
+    default: "false"
+  github_token:
+    description: Token with permission to write pull request comments.
+    required: false
+runs:
+  using: docker
+  image: Dockerfile

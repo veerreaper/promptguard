@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.14.6"
+      - name: Install locked tools
+        run: |
+          python -m pip install --disable-pip-version-check --no-deps -e .
+          python -m pip install --disable-pip-version-check -r requirements-dev.lock
+      - name: Lint
+        run: ruff check src tests action-entrypoint.py benchmarks
+      - name: Type check
+        run: mypy src/promptguard
+      - name: Unit and integration tests
+        run: pytest
+      - name: Build package
+        run: python -m pip wheel . --no-deps --wheel-dir dist
+      - name: Smoke test Docker Action
+        uses: ./
+        with:
+          suite: examples/basic/prompts.yml
+          baseline: examples/basic/baseline.json
+          html_report: artifacts/report.html
+          json_report: artifacts/report.json
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: promptguard-report
+          path: artifacts/
+          if-no-files-found: ignore

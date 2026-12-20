@@ -1,0 +1,6 @@
+-e .
+pytest==9.2.0
+ruff==0.17.8
+mypy==2.5.0
+types-PyYAML==6.0.12.20261206
+Pillow==13.0.0

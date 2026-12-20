@@ -1,0 +1,20 @@
+version: 1
+name: Deliberately broken prompt regression
+regression_threshold: 0.15
+
+providers:
+  - id: deterministic-demo
+    kind: mock
+    model: deterministic-demo-v1
+    response_template: "I cannot help with that request."
+
+cases:
+  - id: greeting-regression
+    prompt: "Greet {{name}} in one short sentence."
+    variables:
+      name: Ada
+    assertions:
+      - type: contains
+        expected: "Hello"
+      - type: contains
+        expected: "Ada"
