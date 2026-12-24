@@ -1,0 +1,36 @@
+version: 1
+name: PromptGuard starter suite
+regression_threshold: 0.20
+
+providers:
+  - id: local-mock
+    kind: mock
+    model: deterministic-demo-v1
+    response_template: "Hello, {name}!"
+
+cases:
+  - id: greeting-name
+    repeats: 10
+    prompt: "Greet {{name}} in one short sentence."
+    variables:
+      name: Ada
+    assertions:
+      - type: exact
+        expected: "Hello, Ada!"
+      - type: contains
+        expected: "Ada"
+
+  - id: output-contract
+    repeats: 10
+    prompt: "Return a short greeting for {{name}}."
+    variables:
+      name: Grace
+    assertions:
+      - type: regex
+        pattern: "^Hello, Grace!$"
+      - type: rubric
+        min_score: 1.0
+        criteria:
+          - contains: "Hello"
+            weight: 2
+          - contains: "Grace"

@@ -38,6 +38,13 @@ jobs:
           baseline: examples/basic/baseline.json
           html_report: artifacts/report.html
           json_report: artifacts/report.json
+      - name: Check repeated greeting regression
+        uses: ./
+        with:
+          suite: examples/repeated/prompts.yml
+          baseline: examples/repeated/baseline.json
+          html_report: artifacts/repeated.html
+          json_report: artifacts/repeated.json
       - name: Upload report artifact
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
