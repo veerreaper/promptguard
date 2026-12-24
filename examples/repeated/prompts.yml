@@ -6,7 +6,7 @@ providers:
   - id: local-mock
     kind: mock
     model: deterministic-demo-v1
-    response_template: "Hello, {name}!"
+    response_template: "Welcome, {name}!"
 
 cases:
   - id: greeting-name
