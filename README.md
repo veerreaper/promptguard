@@ -21,6 +21,10 @@ python -m promptguard run examples/basic/prompts.yml --html .promptguard/report.
 
 The example uses a deterministic mock provider and needs no API key. `make test` runs the test suite; `make dev` installs development tools and generates the demo report.
 
+## Regression demonstration
+
+[Draft PR 1](https://github.com/veerreaper/promptguard/pull/1) changes the synthetic greeting from Hello to Welcome. [The Docker Action run](https://github.com/veerreaper/promptguard/actions/runs/51544981306) classified both greeting checks as regressed and exited with a failure. The main branch keeps the passing response. The repeated suite exercises ten deterministic samples per case. Those copies test the decision rule and carry no evidence about independent model variability. A one-sample baseline and one failed response alone can be classified as flaky and leave CI green.
+
 ## GitHub Action
 
 Add the following step after checking out your repository. Set `baseline` to a baseline JSON file in your repository. Enable a pull request comment only for suites whose prompts and outputs are safe to show to repository readers.
@@ -91,9 +95,9 @@ The GIF above is an illustrative layout with demo values, not a captured provide
 
 ## Limitations and roadmap
 
-This release does not include semantic embedding assertions, LLM-as-judge, arbitrary Python/TypeScript assertion plugins, provider-native JSON Schema enforcement, a hosted results database, or a checked-in public demo PR. The JSON Schema implementation supports a limited set of keywords and errors on unsupported ones. API price rates are user-entered. Provider availability, usage fields, and model names depend on the configured accounts.
+This release does not include semantic embedding assertions, LLM-as-judge, arbitrary Python/TypeScript assertion plugins, provider-native JSON Schema enforcement, a hosted results database. The JSON Schema implementation supports a limited set of keywords and errors on unsupported ones. API price rates are user-entered. Provider availability, usage fields, and model names depend on the configured accounts.
 
-Planned work: semantic and judge assertions with explicit provider calls; safer plugin isolation; baseline cost/latency deltas; then expanded provider compatibility and documented demo PR flow. No external user count or provider performance claim is made here.
+Planned work: semantic and judge assertions with explicit provider calls; safer plugin isolation; baseline cost/latency deltas; then expanded provider compatibility. No external user count or provider performance claim is made here.
 
 ## Security and privacy
 
