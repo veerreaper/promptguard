@@ -45,6 +45,10 @@ def evaluate(output: str, assertions: list[dict[str, Any]]) -> list[AssertionRes
                 errors = _validate_schema(value, schema, "$", index)
                 passed = not errors
                 detail = "JSON matches the supported schema." if passed else "; ".join(errors[:4])
+        elif kind in ("plugin", "semantic", "judge"):
+            from promptguard.extended import extended
+            results.append(extended(output, assertion))
+            continue
         elif kind == "rubric":
             result = _rubric(output, assertion, index)
             results.append(result)

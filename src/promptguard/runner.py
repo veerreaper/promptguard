@@ -50,7 +50,7 @@ def _run_case(case: CaseConfig, config: ProviderConfig, cache: Cache | None) -> 
     prompt = render_prompt(case.prompt, case.variables)
     provider = make_provider(config, case.variables)
     samples: list[SampleResult] = []
-    cache_enabled = cache is not None and case.repeats == 1
+    cache_enabled = cache is not None and case.repeats == 1 and not any(a.get("type") in ("judge", "semantic", "plugin") for a in case.assertions)
     key = _cache_key(prompt, case, config)
     cached = cache.get(key) if cache_enabled and cache is not None else None
     if cached:

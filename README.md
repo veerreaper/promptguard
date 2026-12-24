@@ -95,10 +95,7 @@ The GIF above is an illustrative layout with demo values, not a captured provide
 
 ## Limitations and roadmap
 
-This release does not include semantic embedding assertions, LLM-as-judge, arbitrary Python/TypeScript assertion plugins, provider-native JSON Schema enforcement, a hosted results database. The JSON Schema implementation supports a limited set of keywords and errors on unsupported ones. API price rates are user-entered. Provider availability, usage fields, and model names depend on the configured accounts.
-
-Planned work: semantic and judge assertions with explicit provider calls; safer plugin isolation; baseline cost/latency deltas; then expanded provider compatibility. No external user count or provider performance claim is made here.
-
+Semantic similarity, model judging and installed Python plugins are opt-in. See [evaluator contracts](docs/evaluation.md). The JSON Schema validator covers a subset and rejects unsupported keywords. There is no hosted database or TypeScript runtime. Evaluator billing is excluded from base model totals. Prices come from the suite author. The deterministic example uses no remote service.
 ## Security and privacy
 
 Prompt text and variables go to whichever provider is selected. Model output is stored in local SQLite cache/history and included in requested reports; GitHub PR comments are visible to repository readers. Do not send personal or confidential content unless approved for that provider, and do not commit API keys. See [SECURITY.md](SECURITY.md) for the data flow and reporting guidance.
